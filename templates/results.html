@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ query }} - SearchX Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="results-page">
+    <header class="results-header">
+        <div class="header-logo">
+            <h2><a href="/">SearchX</a></h2>
+        </div>
+        <form action="/search" method="POST" class="header-search-form">
+            <div class="header-search-wrapper">
+                <input type="text" name="q" class="header-search-input" value="{{ query }}" required>
+                <button type="submit" class="header-search-btn">
+                    <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
+                </button>
+            </div>
+        </form>
+    </header>
+
+    <div class="results-main">
+        <div class="results-stats">
+            <p>About {{ results|length }} results found</p>
+        </div>
+
+        <div class="results-list">
+            {% if results %}
+                {% for result in results %}
+                    <div class="result-item">
+                        <div class="result-url">{{ result.url }}</div>
+                        <h3 class="result-title"><a href="{{ result.url }}">{{ result.title }}</a></h3>
+                        <p class="result-snippet">{{ result.snippet }}</p>
+                        <p class="result-score">Relevance score: {{ "%.4f"|format(result.relevance_score) }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-results">
+                    <p>Your search - <strong>{{ query }}</strong> - did not match any documents.</p>
+                    <p>Suggestions:</p>
+                    <ul>
+                        <li>Make sure that all words are spelled correctly.</li>
+                        <li>Try different keywords.</li>
+                        <li>Try more general keywords.</li>
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
